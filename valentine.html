@@ -1,0 +1,166 @@
+<!-- ================= PAGE 2 ================= -->
+<!-- Save as valentine.html -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Valentine</title>
+</head>
+<body>
+
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Will you be my girlfriend?</title>
+      <style>
+        :root{
+          --bg1:#fff6fb;
+          --bg2:#f5fbff;
+          --ink:#222;
+          --muted:#6b6b6b;
+          --yes:#ff5ea8;
+          --yes2:#ff8dc7;
+          --no:#f1f1f1;
+          --shadow: 0 10px 30px rgba(0,0,0,.10);
+        }
+    
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+          margin:0;
+          font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+          color:var(--ink);
+          background:
+            radial-gradient(1000px 700px at 10% 10%, var(--bg2), transparent 55%),
+            radial-gradient(900px 600px at 90% 20%, #ffe6f2, transparent 55%),
+            radial-gradient(900px 700px at 50% 95%, #e9fff2, transparent 55%),
+            linear-gradient(180deg, var(--bg1), #ffffff);
+          display:grid;
+          place-items:center;
+          padding:24px;
+        }
+    
+        .card{
+          width:min(520px, 92vw);
+          background:rgba(255,255,255,.75);
+          backdrop-filter: blur(10px);
+          border:1px solid rgba(0,0,0,.05);
+          border-radius:24px;
+          box-shadow: var(--shadow);
+          padding:28px;
+          position:relative;
+          z-index:1; /* ensure lower than No button */
+        }
+    
+        h1{margin:0;font-size: clamp(22px, 4vw, 30px);text-align:center;}
+        p{margin: 10px auto 0;color: var(--muted);text-align:center;max-width: 46ch;}
+    
+        .heart{
+          width: 34px;height: 34px;margin: 14px auto 6px;position: relative;
+          transform: rotate(-45deg);
+          background: linear-gradient(135deg, #ff5ea8, #ff9ad0);
+          border-radius: 8px;box-shadow: 0 6px 12px rgba(255,94,168,.25);
+          animation: thump 1.2s ease-in-out infinite;
+        }
+        .heart::before,.heart::after{content:"";position:absolute;width:34px;height:34px;background:inherit;border-radius:999px;}
+        .heart::before{ top:-17px; left:0; }
+        .heart::after{ left:17px; top:0; }
+    
+        @keyframes thump{0%,100%{ transform: rotate(-45deg) scale(1);}50%{ transform: rotate(-45deg) scale(1.1);}}
+    
+        .stage{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:14px;height:110px}
+    
+        button{border:0;font-weight:700;padding:14px 18px;border-radius:999px;cursor:pointer;font-size:16px;user-select:none}
+    
+        .yes{background:linear-gradient(180deg,var(--yes2),var(--yes));color:white;box-shadow:0 12px 20px rgba(255,94,168,.25)}
+    
+        /* TOPMOST NO BUTTON */
+        .no{
+          background: var(--no);
+          color:#444;
+          border:1px solid rgba(0,0,0,.06);
+          box-shadow:0 10px 18px rgba(0,0,0,.07);
+          position:fixed;
+          z-index:999999999;
+          transition:none;
+          will-change: left, top;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <h1>Will you be my girlfriend?</h1>
+        <div class="heart"></div>
+        <p>Just a tiny question… with a very big smile 😊</p>
+    
+        <div class="stage">
+          <button class="yes">Yes 💖</button>
+          <button class="no" id="noBtn">No 😅</button>
+        </div>
+      </div>
+    
+    <script>
+    const noBtn=document.getElementById('noBtn');
+    
+    // move button to body root so nothing overlays it
+    if(noBtn.parentElement !== document.body){
+      document.body.appendChild(noBtn);
+    }
+    
+    let cursorX=window.innerWidth/2;
+    let cursorY=window.innerHeight/2;
+    
+    function boundedRandom(){
+      const pad=12;
+      const w=window.innerWidth-noBtn.offsetWidth-pad;
+      const h=window.innerHeight-noBtn.offsetHeight-pad;
+    
+      let x,y;
+      do{
+        x=Math.random()*w;
+        y=Math.random()*h;
+      } while(Math.hypot(x-cursorX,y-cursorY)<200);
+    
+      noBtn.style.left=x+'px';
+      noBtn.style.top=y+'px';
+    }
+    
+    // guaranteed visible initial placement
+    setTimeout(boundedRandom,50);
+    
+    window.addEventListener('mousemove',e=>{
+      cursorX=e.clientX;
+      cursorY=e.clientY;
+    
+      const r=noBtn.getBoundingClientRect();
+      const cx=r.left+r.width/2;
+      const cy=r.top+r.height/2;
+    
+      if(Math.hypot(cursorX-cx,cursorY-cy)<190){
+        boundedRandom();
+      }
+    });
+    
+    window.addEventListener('touchstart',boundedRandom);
+    noBtn.addEventListener('mouseenter',boundedRandom);
+    noBtn.addEventListener('click',e=>{e.preventDefault();boundedRandom();});
+    window.addEventListener('resize',boundedRandom);
+    </script>
+    </body>
+    </html>
+    
+<script>
+// wait for DOM then hook Yes button navigation
+window.addEventListener('DOMContentLoaded',()=>{
+  const yes=document.querySelector('.yes');
+  if(yes){
+    yes.addEventListener('click',()=>{
+      window.location.href='love.html';
+    });
+  }
+});
+</script>
+</body>
+</html>
